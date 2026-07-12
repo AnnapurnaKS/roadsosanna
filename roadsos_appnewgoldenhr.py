@@ -19,7 +19,11 @@ from pathlib import Path
 import requests  # NEW: HTTP client used by fetch_live_hospitals
 
 import streamlit as st
-from streamlit_js_eval import get_geolocation
+try:
+    from streamlit_js_eval import get_geolocation
+except ImportError:
+    def get_geolocation():
+        return None
 
 # -----------------------------------------------------------------------------
 # PAGE CONFIG  (must be the very first Streamlit call)
